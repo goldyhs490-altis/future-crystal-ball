@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💜 Your Mystic Future Card 💜</title>
+    
+    <style>
+        /* Base Styling & Ultra-Magical Aurora Background */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Use min-height: 100vh for full viewport height */
+            min-height: 100vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: #E0FFFF;
+            background: linear-gradient(135deg, #0a051c, #1e0f40, #0c082e);
+            overflow-y: auto; /* Allow scrolling if content is too tall */
+            position: relative;
+        }
+
+        /* Enhanced Aurora Effect */
+        body::before {
+            content: '';
+            position: fixed; /* Fix background to viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(100, 255, 200, 0.7) 10%, transparent 70%),
+                radial-gradient(circle at 80% 70%, rgba(50, 200, 255, 0.6) 10%, transparent 70%),
+                radial-gradient(circle at 50% 50%, rgba(255, 150, 255, 0.3) 5%, transparent 80%);
+            animation: auroraPulse 25s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes auroraPulse {
+            0% { background-position: 0% 0%; filter: hue-rotate(0deg) brightness(1); }
+            50% { background-position: 100% 100%; filter: hue-rotate(90deg) brightness(1.2); }
+            100% { background-position: 0% 0%; filter: hue-rotate(0deg) brightness(1); }
+        }
+
+        /* Card Container & Styling - Optimized for Mobile */
+        .card-container {
+            perspective: 1800px;
+            transform-style: preserve-3d;
+            padding: 20px 0; /* Add vertical padding for safety */
+        }
+
+        .card {
+            background: rgba(15, 25, 40, 0.8);
+            border-radius: 30px;
+            padding: 4vh 3vw; /* Use viewport units for adaptive padding */
+            box-shadow: 0 20px 50px rgba(0, 255, 255, 0.5), 0 0 80px rgba(150, 200, 255, 0.4);
+            text-align: center;
+            max-width: 90vw; /* Limit max width to 90% of viewport width */
+            width: 480px;
+            border: 3px solid rgba(100, 255, 255, 0.8);
+            transform: rotateX(7deg) rotateY(-7deg) translateZ(0px);
+            transition: all 0.6s ease-in-out;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px #88FFFF, 0 0 20px #00BFFF, 0 0 30px #00FFFF;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Large, Floating 3D Crystal Ball (Mobile Ready) */
+        .ball-wrapper {
+            width: 250px; 
+            height: 250px; 
+            margin: 40px auto 20px auto; /* Reduced bottom margin */
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            touch-action: manipulation;
+            animation: floatBall 4s infinite ease-in-out;
+        }
+
+        @keyframes floatBall {
+            0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg) rotateY(-2deg); }
+            100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+        }
+
+        .ball {
+            width: 100%; 
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 65% 35%, #E6E6FA 0%, #8A2BE2 40%, #4B0082 100%);
+            box-shadow: 
+                inset 0 0 30px rgba(255, 255, 255, 0.3), 
+                0 0 80px rgba(138, 43, 226, 0.8), 
+                0 0 120px rgba(75, 0, 130, 0.5);
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotateX(0deg) rotateY(0deg) translateZ(0px);
+            transition: all 0.5s ease;
+            overflow: hidden;
+            border: 6px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .ball-reflection {
+            position: absolute;
+            top: 8%;
+            left: 12%;
+            width: 40%;
+            height: 40%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            filter: blur(10px);
+            opacity: 0.8;
+            animation: pulseReflection 2s infinite alternate; 
+        }
+
+        /* IMPORTANT FIX: Ball Content for Clarity and Overflow */
+        .ball-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px; 
+            font-weight: bold;
+            color: #FFFAFA;
+            text-shadow: 0 0 5px #FFF, 0 0 10px #FFD700;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            text-align: left; /* Alignment changed to LEFT for better multiline reading */
+            width: 85%; /* Constrain width to prevent cutting */
+            padding: 5%; /* Padding added inside for safer margins */
+            box-sizing: border-box;
+            max-height: 100%; /* Ensure content doesn't exceed ball height */
+            overflow: hidden; /* Prevent text overflow outside the ball */
+        }
+        /* End of FIX */
+
+
+        /* Layout & Controls - Optimized for Mobile Fonts */
+        .hidden { display: none; }
+        .step { margin-top: 25px; }
+        .message { font-size: 4.5vw; margin-bottom: 20px; } /* Use VW for adaptive font size */
+        
+        @media (min-width: 600px) { /* Adjust font size for larger screens */
+            .message { font-size: 1.2em; }
+        }
+
+        .input-box { margin-bottom: 15px; }
+        input[type="text"] {
+            padding: 12px; border-radius: 10px; border: 2px solid #00FFFF;
+            background-color: rgba(0, 0, 0, 0.7); color: #E0FFFF; font-size: 1em;
+            width: 85%; box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+            transition: all 0.4s; text-align: center;
+        }
+        
+        .two-names input { width: 42%; margin: 0 1.5%; font-size: 0.9em; }
+        
+        .magic-button {
+            background: linear-gradient(45deg, #00FFCC, #00FFFF, #8A2BE2);
+            color: #1a1a2e; border: none; padding: 12px 30px; border-radius: 30px;
+            font-size: 1.1em; font-weight: bold; cursor: pointer;
+            box-shadow: 0 7px 25px rgba(0, 255, 204, 0.8);
+            transition: transform 0.4s, box-shadow 0.4s; margin-top: 15px;
+            letter-spacing: 0.8px;
+        }
+
+        .future-text {
+            background: rgba(0, 0, 0, 0.7); border: 3px solid #FFD700; padding: 20px;
+            border-radius: 18px; margin-top: 20px; text-align: left;
+            font-size: 1.1em; min-height: 60px; white-space: pre-wrap;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 0 35px rgba(255, 165, 0, 0.5);
+        }
+        .final-answer {
+            font-size: 1.3em; color: #FFC0CB;
+            text-shadow: 0 0 15px #FFC0CB, 0 0 30px #FF69B4, 0 0 40px #FF1493;
+            background: rgba(255, 192, 203, 0.2); padding: 20px; border-radius: 18px;
+            line-height: 1.6;
+        }
+        
+        /* Disappear & Pulse keyframes unchanged */
+        @keyframes disappearMagic {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 80px #E0FFFF; }
+            50% { transform: scale(1.3); opacity: 0.7; box-shadow: 0 0 200px #00FFFF; }
+            100% { transform: scale(0.05); opacity: 0; box-shadow: 0 0 400px #00FFFF; }
+        }
+        @keyframes finalGreetingPulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+
+</head>
+<body>
+    <audio id="touchSound" src="touch.mp3" preload="auto"></audio> 
+    <audio id="revealSound" src="reveal.mp3" preload="auto"></audio>
+    <audio id="magicDisappearSound" src="disappear.mp3" preload="auto"></audio>
+
+    <div class="card-container">
+        <div id="magicCard" class="card">
+            
+            <div id="crystalBall" class="ball-wrapper">
+                <div class="ball">
+                    <div class="ball-reflection"></div>
+                    <div id="ballText" class="ball-content"></div>
+                    <div id="magicLight" class="light-effect"></div>
+                </div>
+            </div>
+
+            <p id="initialMessage" class="message glow-text">
+                **If you want to know about your future, gently touch the ball for 5 seconds.**
+            </p>
+
+            <div id="step1" class="step hidden">
+                <div class="input-box">
+                    <label for="bhagyashriName" class="glow-text">Enter your name to begin your journey:</label>
+                    <input type="text" id="bhagyashriName" placeholder="Your Magical Name" value="" required>
+                </div>
+                <button id="showFutureBtn" class="magic-button">🔮 Reveal My Destiny</button>
+            </div>
+
+            <div id="step2" class="step hidden">
+                <div id="bhagyashriFuture" class="future-text"></div>
+                <p class="message glow-text">
+                    **Now, enter your and your partner's names to uncover the depth of your bond:**
+                </p>
+                <div class="input-box two-names">
+                    <input type="text" id="name1" placeholder="Your Name" value="" required>
+                    <input type="text" id="name2" placeholder="Partner's Name" value="" required>
+                </div>
+                <button id="showRelationshipBtn" class="magic-button">✨ Explore Our Love Story</button>
+            </div>
+
+            <div id="step3" class="step hidden">
+                <div id="relationshipResult" class="future-text"></div>
+                <button id="nextQuestionBtn" class="magic-button">➡️ Next Enchantment</button>
+            </div>
+            
+            <div id="step4" class="step hidden">
+                <p id="finalQuestion" class="message glow-text"></p>
+                <p id="finalAnswer" class="message final-answer glow-text"></p>
+                <button id="showFinalFutureBtn" class="magic-button final-magic-button hidden">🌟 Your Future Unveiled! Now I Must Depart</button>
+            </div>
+
+            <div id="finalStep" class="step hidden">
+                <button id="sayByeBtn" class="magic-button">👋 Bid Farewell to the Magical Orb</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const crystalBall = document.getElementById('crystalBall');
+        const magicLight = document.getElementById('magicLight');
+        const initialMessage = document.getElementById('initialMessage');
+        const step1 = document.getElementById('step1');
+        const showFutureBtn = document.getElementById('showFutureBtn');
+        const ballText = document.getElementById('ballText');
+        const step2 = document.getElementById('step2');
+        const showRelationshipBtn = document.getElementById('showRelationshipBtn');
+        const step3 = document.getElementById('step3');
+        const relationshipResult = document.getElementById('relationshipResult');
+        const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+        const step4 = document.getElementById('step4');
+        const finalQuestion = document.getElementById('finalQuestion');
+        const finalAnswer = document.getElementById('finalAnswer');
+        const showFinalFutureBtn = document.getElementById('showFinalFutureBtn');
+        const finalStep = document.getElementById('finalStep');
+        const sayByeBtn = document.getElementById('sayByeBtn');
+        const magicCard = document.getElementById('magicCard');
+
+        // Sound Effects (Error handling added for missing files)
+        const touchSound = document.getElementById('touchSound');
+        const revealSound = document.getElementById('revealSound');
+        const magicDisappearSound = document.getElementById('magicDisappearSound');
+
+        let pressTimer;
+        const requiredPressTime = 5000; // 5 seconds
+
+        // --- Core Data ---
+        const bhagyashriFutureData = [
+            "Name - [Placeholder Name]", 
+            "Age - 27",
+            "Zodiac sign - Cancer ♋",
+            "Element - Water 🌊",
+            "Ruling planet - Moon",
+            "That's why your face glows like the Moon! ✨"
+        ];
+
+        let dataIndex = 0;
+        let typingInterval;
+        let userName = "Bhagyashri ji"; 
+
+        function playSound(soundElement) {
+            if (soundElement) {
+                soundElement.currentTime = 0;
+                soundElement.play().catch(e => console.log("Sound play error:", e.message));
+            }
+        }
+
+        // --- Ball Press Interaction ---
+        function startPress() {
+            playSound(touchSound);
+            
+            magicLight.style.opacity = '1';
+            crystalBall.classList.add('ball-press');
+
+            pressTimer = setTimeout(() => {
+                initialMessage.classList.add('hidden');
+                step1.classList.remove('hidden');
+                playSound(revealSound);
+                endPress(); 
+            }, requiredPressTime);
+        }
+
+        function endPress() {
+            clearTimeout(pressTimer);
+            magicLight.style.opacity = '0';
+            crystalBall.classList.remove('ball-press');
+        }
+
+        crystalBall.addEventListener('touchstart', startPress);
+        crystalBall.addEventListener('touchend', endPress);
+        crystalBall.addEventListener('mousedown', startPress);
+        crystalBall.addEventListener('mouseup', endPress);
+        crystalBall.addEventListener('mouseleave', endPress);
+        crystalBall.addEventListener('contextmenu', (e) => e.preventDefault());
+
+
+        // --- Step 1: Show Personal Future ---
+        showFutureBtn.addEventListener('click', () => {
+            userName = document.getElementById('bhagyashriName').value || 'Bhagyashri ji';
+            
+            if (userName.trim() === "") {
+                alert("Please enter your name to proceed!");
+                return;
+            }
+
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            playSound(revealSound);
+
+            const currentData = [...bhagyashriFutureData];
+            currentData[0] = `Name - ${userName}`;
+
+            dataIndex = 0;
+            ballText.innerHTML = '';
+            
+            typingInterval = setInterval(() => {
+                if (dataIndex < currentData.length) {
+                    ballText.innerHTML += currentData[dataIndex] + "\n";
+                    dataIndex++;
+                } else {
+                    clearInterval(typingInterval);
+                    document.getElementById('bhagyashriFuture').innerText = currentData.join('\n');
+                }
+            }, 700); 
+        });
+
+        // --- Step 2: Show Relationship Depth ---
+        showRelationshipBtn.addEventListener('click', () => {
+            const name1 = document.getElementById('name1').value || 'You';
+            const name2 = document.getElementById('name2').value || 'Your Partner';
+
+            if (name1.trim() === "" || name2.trim() === "") {
+                 alert("Please enter both names to discover your bond!");
+                return;
+            }
+
+            step2.classList.add('hidden');
+            step3.classList.remove('hidden');
+            playSound(revealSound);
+
+            const relationshipText = `
+${name1}'s **Cancer ♋** means **Water 🌊**
+${name2}'s **Capricorn ♑** means **Earth ⛰️**
+        
+Just as the enchanting union of **Water** and **Earth** gives birth to vibrant life, like a majestic **Tree 🌳**,
+the beautiful union of the two of you will blossom into a profound and unique feeling of **Love ❤️**.
+            `;
+            
+            relationshipResult.innerText = relationshipText.trim();
+            ballText.innerHTML = "Water & Earth's Harmonious Union! ❤️"; 
+        });
+
+        // --- Step 3: Final Question ---
+        nextQuestionBtn.addEventListener('click', () => {
+            step3.classList.add('hidden');
+            step4.classList.remove('hidden');
+            playSound(revealSound);
+
+            const partnerName = document.getElementById('name2').value || 'your beloved';
+
+            finalQuestion.innerText = "Should I unveil something truly special about your connection?";
+
+            setTimeout(() => {
+                finalAnswer.innerHTML = `**At this very moment, your heart yearns to whisper to ${partnerName}:**
+                **"I Love You!"**
+                
+                **And they, in turn, are lovingly sending you the message:**
+                **"Good night Jaan, I love you too ❤️ my baby!"**`;
+                
+                ballText.innerHTML = "Eternal Love's Embrace! ❤️"; 
+                showFinalFutureBtn.classList.remove('hidden');
+            }, 3000); 
+        });
+
+        // --- Final Button ---
+        showFinalFutureBtn.addEventListener('click', () => {
+            step4.classList.add('hidden');
+            finalStep.classList.remove('hidden');
+            playSound(revealSound);
+        });
+
+        // --- Magical Disappear ---
+        sayByeBtn.addEventListener('click', () => {
+            magicCard.style.animation = 'disappearMagic 2s forwards';
+            playSound(magicDisappearSound);
+
+            setTimeout(() => {
+                magicCard.style.display = 'none';
+                document.body.innerHTML = '<h1 style="color: #00FFFF; text-shadow: 0 0 15px #00FFFF, 0 0 25px #00BFFF; font-size: 2.8em; animation: finalGreetingPulse 1.5s infinite alternate;">✨ Wishing You an Enchanted Future! ✨</h1>';
+            }, 2000);
+        });
+
+        // Preload Audio (Important for mobile browsers)
+        window.onload = () => {
+            touchSound.load();
+            revealSound.load();
+            magicDisappearSound.load();
+        };
+    </script>
+</body>
+</html>
